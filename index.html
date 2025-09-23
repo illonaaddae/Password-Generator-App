@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="outer-layer">
+        <div id="main">
+          <button id="toggle-theme" class="theme-toggle" type="button">
+            🌙
+          </button>
+          <h1 class="primary-heading">
+            Generate a <span>random password</span>
+          </h1>
+          <p class="sub-heading">Never use an insecure password again</p>
+          <form>
+            <div class="form-row">
+              <label for="letter"
+                >How many letters should your password contain?</label
+              >
+              <input
+                type="number"
+                id="letter"
+                placeholder="Enter letter count"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="number"
+                >How many numbers should your password contain?</label
+              >
+              <input
+                type="number"
+                id="number"
+                placeholder="Enter number count"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="symbol"
+                >How many symbols should your password contain?</label
+              >
+              <input
+                type="number"
+                id="symbol"
+                placeholder="Enter symbol count"
+              />
+            </div>
+          </form>
+          <button id="generate-btn" type="button">Generate passwords</button>
+          <div class="divider"></div>
+          <div class="password-container">
+            <div class="password-box" id="password1">Password 1</div>
+            <div class="password-box" id="password2">Password 2</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
