@@ -119,13 +119,22 @@ const generateButton = document.getElementById("generate-btn");
 const firstPassword = document.getElementById("password1");
 const secondPassword = document.getElementById("password2");
 
+function getSecureRandomInt(max) {
+  const limit = Math.floor(0x100000000 / max) * max;
+  const buffer = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(buffer);
+  } while (buffer[0] >= limit);
+  return buffer[0] % max;
+}
+
 function generatePassword(letterCount, numberCount, symbolCount) {
   let generatedLetters = [];
   let generatedNumbers = [];
   let generatedSymbols = [];
 
   function getRandomChar(pool) {
-    const index = Math.floor(Math.random() * pool.length);
+    const index = getSecureRandomInt(pool.length);
     return pool[index];
   }
 
@@ -149,7 +158,7 @@ function generatePassword(letterCount, numberCount, symbolCount) {
 
   //   Shuffle
   for (let i = passwordArray.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = getSecureRandomInt(i + 1);
     [passwordArray[i], passwordArray[j]] = [passwordArray[j], passwordArray[i]];
   }
 
